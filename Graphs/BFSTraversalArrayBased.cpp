@@ -20,7 +20,7 @@ visited[start] = true;
 enqueue(start);
 while (!isEmpty()) {
 int u = dequeue();
-cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+cout<< u <<" ";
 for (int v = 0; v &lt; V; v++) {
 if (adj[u][v] == 1 && !visited[v]) {
 visited[v] = true;
