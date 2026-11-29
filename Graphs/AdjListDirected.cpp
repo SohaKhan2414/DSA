@@ -2,71 +2,93 @@
 #include<iostream>
 using namespace std;
 
-const int V = 5;
-
 class Node
 {
 public:
-    int vertex;
+    int data;
     Node* next;
 
     Node(int val)
     {
-        vertex = val;
+        data = val;
         next = NULL;
     }
 };
 
-Node* head[V];
-
-void insert(int u, int v)
+class Graph
 {
-    Node* n = new Node(v);
+    int V;
+    Node** l;
 
-    n->next = head[u];
-    head[u] = n;
-}
+public:
 
-void addEdge(int u, int v)
-{
-    insert(u, v);
-}
-
-void printList()
-{
-    for(int i = 0; i < V; i++)
+    Graph(int V)
     {
-        cout << i << " -> ";
+        this->V = V;
 
-        Node* temp = head[i];
+        l = new Node*[V];
 
-        while(temp != NULL)
+        for(int i = 0; i < V; i++)
         {
-            cout << temp->vertex << " ";
-            temp = temp->next;
+            l[i] = NULL;
+        }
+    }
+
+    void addEdge(int u, int v)
+    {
+        Node* newNode = new Node(v);
+        newNode->next = l[u];
+        l[u] = newNode;
+    }
+
+    void printAdjList()
+    {
+        for(int i = 0; i < V; i++)
+        {
+            cout << i << " : ";
+
+            Node* temp = l[i];
+
+            while(temp != NULL)
+            {
+                cout << temp->data << " ";
+                temp = temp->next;
+            }
+
+            cout << endl;
+        }
+    }
+
+    ~Graph()
+    {
+        for(int i = 0; i < V; i++)
+        {
+            Node* temp = l[i];
+
+            while(temp != NULL)
+            {
+                Node* del = temp;
+                temp = temp->next;
+                delete del;
+            }
         }
 
-        cout << endl;
+        delete[] l;
     }
-}
+};
 
 int main()
 {
-    for(int i = 0; i < V; i++)
-    {
-        head[i] = NULL;
-    }
+    Graph g(5);
 
-    addEdge(0, 1);
-    addEdge(0, 4);
-    addEdge(1, 2);
-    addEdge(1, 3);
-    addEdge(2, 3);
-    addEdge(3, 4);
+    g.addEdge(0, 1);
+    g.addEdge(0, 4);
+    g.addEdge(1, 2);
+    g.addEdge(1, 3);
+    g.addEdge(2, 3);
+    g.addEdge(3, 4);
 
-    cout << "Directed Adjacency List:" << endl;
-
-    printList();
+    g.printAdjList();
 
     return 0;
 }
