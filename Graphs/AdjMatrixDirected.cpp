@@ -2,39 +2,71 @@
 #include<iostream>
 using namespace std;
 
-const int V = 5;
-int adj[V][V] = {0};
-
-void addEdge(int u, int v)
+class Graph
 {
-    adj[u][v] = 1;
-}
+    int V;
+    int** matrix;
 
-void printMatrix()
-{
-    for(int i = 0; i < V; i++)
+public:
+
+    Graph(int V)
     {
-        for(int j = 0; j < V; j++)
+        this->V = V;
+
+        matrix = new int*[V];
+
+        for(int i = 0; i < V; i++)
         {
-            cout << adj[i][j] << " ";
+            matrix[i] = new int[V];
+
+            for(int j = 0; j < V; j++)
+            {
+                matrix[i][j] = 0;
+            }
+        }
+    }
+
+    void addEdge(int u, int v)
+    {
+        matrix[u][v] = 1;
+    }
+
+    void printMatrix()
+    {
+        for(int i = 0; i < V; i++)
+        {
+            for(int j = 0; j < V; j++)
+            {
+                cout << matrix[i][j] << " ";
+            }
+
+            cout << endl;
+        }
+    }
+
+    ~Graph()
+    {
+        for(int i = 0; i < V; i++)
+        {
+            delete[] matrix[i];
         }
 
-        cout << endl;
+        delete[] matrix;
     }
-}
+};
 
 int main()
 {
-    addEdge(0, 1);
-    addEdge(0, 4);
-    addEdge(1, 2);
-    addEdge(1, 3);
-    addEdge(2, 3);
-    addEdge(3, 4);
+    Graph g(5);
 
-    cout << "Directed Adjacency Matrix:" << endl;
+    g.addEdge(0, 1);
+    g.addEdge(0, 4);
+    g.addEdge(1, 2);
+    g.addEdge(1, 3);
+    g.addEdge(2, 3);
+    g.addEdge(3, 4);
 
-    printMatrix();
+    g.printMatrix();
 
     return 0;
 }
