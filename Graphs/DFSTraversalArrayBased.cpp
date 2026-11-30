@@ -14,7 +14,6 @@ adj[u][v] = 1;
 adj[v][u] = 1;
 }
 
-Lab Manual 11
 
 void BFS(int start) {
 visited[start] = true;
