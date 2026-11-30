@@ -1,4 +1,4 @@
-//Undirected
+
 #include<iostream>
 using namespace std;
 
@@ -58,16 +58,27 @@ public:
 
 int main()
 {
-    Graph g(5);
+    int V, E;
 
-    g.addEdge(0, 1);
-    g.addEdge(1, 2);
-    g.addEdge(1, 3);
-    g.addEdge(2, 3);
-    g.addEdge(2, 4);
+    cout << "Enter vertices: ";
+    cin >> V;
 
-    cout << "Adjacency Matrix:" << endl;
+    Graph g(V);
 
+    cout << "Enter edges: ";
+    cin >> E;
+
+    cout << "Enter edges (u v):\n";
+
+    for(int i = 0; i < E; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        g.addEdge(u, v);
+    }
+
+    cout << "\nAdjacency Matrix:\n";
     g.printMatrix();
 
     return 0;
