@@ -1,44 +1,86 @@
+
 #include <iostream>
 using namespace std;
-const int V = 6;
-int adj[V][V];
-bool visited[V];
 
-int q[V];
+int adj[100][100];
+bool visited[100];
+
+int q[100];
 int front = 0, rear = 0;
-void enqueue(int x) { q[rear++] = x; }
-int dequeue() { return q[front++]; }
-bool isEmpty() { return front == rear; }
-void addEdge(int u, int v) {
-adj[u][v] = 1;
-adj[v][u] = 1;
+
+void enqueue(int x)
+{
+    q[rear++] = x;
 }
 
+int dequeue()
+{
+    return q[front++];
+}
 
-void BFS(int start) {
-visited[start] = true;
-enqueue(start);
-while (!isEmpty()) {
-int u = dequeue();
-cout<< u <<" ";
-for (int v = 0; v &lt; V; v++) {
-if (adj[u][v] == 1 && !visited[v]) {
-visited[v] = true;
-enqueue(v);
+bool isEmpty()
+{
+    return front == rear;
 }
+
+void addEdge(int u, int v)
+{
+    adj[u][v] = 1;
+    adj[v][u] = 1;
 }
+
+void BFS(int start, int V)
+{
+    visited[start] = true;
+    enqueue(start);
+
+    while (!isEmpty())
+    {
+        int u = dequeue();
+
+        cout << u << " ";
+
+        for (int v = 0; v < V; v++)
+        {
+            if (adj[u][v] == 1 && !visited[v])
+            {
+                visited[v] = true;
+                enqueue(v);
+            }
+        }
+    }
 }
-}
-int main() {
-addEdge(0, 1);
-addEdge(0, 2);
-addEdge(1, 3);
-addEdge(1, 4);
-addEdge(2, 4);
-addEdge(3, 5);
-addEdge(4, 5);
-cout <<"BFS starting from 0:" ;
-BFS(0);
-cout<< endl;
-return 0;
+
+int main()
+{
+    int V, E;
+
+    cout << "Enter number of vertices: ";
+    cin >> V;
+
+    cout << "Enter number of edges: ";
+    cin >> E;
+
+    cout << "Enter edges (u v):\n";
+
+    for (int i = 0; i < E; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        addEdge(u, v);
+    }
+
+    int start;
+
+    cout << "Enter starting vertex: ";
+    cin >> start;
+
+    cout << "BFS: ";
+
+    BFS(start, V);
+
+    cout << endl;
+
+    return 0;
 }
