@@ -2,138 +2,123 @@
 #include <iostream>
 using namespace std;
 
-enum State
-{
-    EMPTY,
-    OCCUPIED,
-    DELETED
-};
+const int SIZE = 7;
 
 class OpenHashTable
 {
-private:
-    int keys[7];
-    State state[7];
+    int keys[SIZE];
+    int state[SIZE];
     int mode;
 
-    int hash1(int key)
-    {
-        return key % 7;
-    }
-
-    int hash2(int key)
-    {
-        return 1 + (key % 6);
-    }
-
-    int probe(int key, int j)
-    {
-        if (mode == 1)
-            return (hash1(key) + j) % 7;
-
-        if (mode == 2)
-            return (hash1(key) + j * j) % 7;
-
-        return (hash1(key) + j * hash2(key)) % 7;
-    }
-
 public:
+
     OpenHashTable(int m)
     {
         mode = m;
 
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < SIZE; i++)
         {
-            state[i] = EMPTY;
+            state[i] = 0;
         }
     }
 
-    // INSERT
+    int hash1(int key)
+    {
+        return key % SIZE;
+    }
+
+    int hash2(int key)
+    {
+        return 1 + (key % (SIZE - 1));
+    }
+
+    int getIndex(int key, int i)
+    {
+        int h = hash1(key);
+
+        if (mode == 1)
+            return (h + i) % SIZE;
+
+        else if (mode == 2)
+            return (h + i * i) % SIZE;
+
+        else
+            return (h + i * hash2(key)) % SIZE;
+    }
+
     void insert(int key)
     {
-        if (search(key) != -1)
+        for (int i = 0; i < SIZE; i++)
         {
-            cout << "Duplicate key" << endl;
-            return;
-        }
+            int index = getIndex(key, i);
 
-        int deletedIndex = -1;
-
-        for (int j = 0; j < 7; j++)
-        {
-            int index = probe(key, j);
-
-            if (state[index] == DELETED && deletedIndex == -1)
-                deletedIndex = index;
-
-            if (state[index] == EMPTY)
+            if (state[index] == 1 && keys[index] == key)
             {
-                if (deletedIndex != -1)
-                    index = deletedIndex;
-
-                keys[index] = key;
-                state[index] = OCCUPIED;
+                cout << "Duplicate key" << endl;
                 return;
             }
         }
 
-        if (deletedIndex != -1)
+        for (int i = 0; i < SIZE; i++)
         {
-            keys[deletedIndex] = key;
-            state[deletedIndex] = OCCUPIED;
-            return;
+            int index = getIndex(key, i);
+
+            if (state[index] == 0 || state[index] == 2)
+            {
+                keys[index] = key;
+                state[index] = 1;
+                cout << "Inserted" << endl;
+                return;
+            }
         }
 
         cout << "Hash table is full" << endl;
     }
 
-    // SEARCH
     int search(int key)
     {
-        for (int j = 0; j < 7; j++)
+        for (int i = 0; i < SIZE; i++)
         {
-            int index = probe(key, j);
+            int index = getIndex(key, i);
 
-            if (state[index] == EMPTY)
+            if (state[index] == 0)
                 return -1;
 
-            if (state[index] == OCCUPIED &&
-                keys[index] == key)
+            if (state[index] == 1 && keys[index] == key)
                 return index;
         }
 
         return -1;
     }
 
-    // REMOVE
     void remove(int key)
     {
         int index = search(key);
 
         if (index == -1)
         {
-            cout << key << " not found" << endl;
+            cout << "Key not found" << endl;
             return;
         }
 
-        state[index] = DELETED;
+        state[index] = 2;
+        cout << "Deleted" << endl;
     }
 
-    // DISPLAY
     void display()
     {
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < SIZE; i++)
         {
-            cout << "[" << i << "] ";
+            cout << i << " : ";
 
-            if (state[i] == OCCUPIED)
+            if (state[i] == 1)
                 cout << keys[i];
 
-            else if (state[i] == DELETED)
-                cout << "DELETED";
+            else if (state[i] == 0)
+                cout << "EMPTY";
 
             else
-                cout << "EMPTY";
+                cout << "DELETED";
 
             cout << endl;
         }
@@ -142,23 +127,20 @@ public:
 
 int main()
 {
-    // 1 = Linear
-    // 2 = Quadratic
-    // 3 = Double Hashing
+    // 1 = Linear, 2 = Quadratic, 3 = Double Hashing
 
     OpenHashTable ht(1);
 
-    ht.insert(50);
-    ht.insert(700);
-    ht.insert(76);
-    ht.insert(85);
-    ht.insert(92);
+    ht.insert(10);
+    ht.insert(20);
+    ht.insert(30);
+    ht.insert(17);
 
     ht.display();
 
-    cout << "Index of 92: " << ht.search(92) << endl;
+    cout << "Search: " << ht.search(20) << endl;
 
-    ht.remove(85);
+    ht.remove(20);
 
     ht.display();
 
