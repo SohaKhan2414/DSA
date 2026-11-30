@@ -24,3 +24,15 @@ void buildMaxHeap(int arr[], int n)
         heapifyDown(arr, n, i);
     }
 }
+int main()
+{
+    int arr[] = {20, 50, 10, 40, 30};
+    int n = 5;
+
+    buildMaxHeap(arr, n);
+
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    return 0;
+}
