@@ -79,15 +79,27 @@ public:
 
 int main()
 {
-    Graph g(5);
+    int V, E;
 
-    g.addEdge(0, 1);
-    g.addEdge(0, 4);
-    g.addEdge(1, 2);
-    g.addEdge(1, 3);
-    g.addEdge(2, 3);
-    g.addEdge(3, 4);
+    cout << "Enter number of vertices: ";
+    cin >> V;
 
+    Graph g(V);
+
+    cout << "Enter number of edges: ";
+    cin >> E;
+
+    cout << "Enter edges (u v):\n";
+
+    for(int i = 0; i < E; i++)
+    {
+        int u, v;
+        cin >> u >> v;
+
+        g.addEdge(u, v);
+    }
+
+    cout << "\nAdjacency List:\n";
     g.printAdjList();
 
     return 0;
