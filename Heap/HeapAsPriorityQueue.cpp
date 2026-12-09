@@ -35,28 +35,30 @@ private:
 
     void heapifyDown(int i)
     {
-        while (2 * i + 1 < size)
+        int largest = i;
+
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+
+        if (left < size &&
+            arr[left].priority > arr[largest].priority)
         {
-            int left = 2 * i + 1;
-            int right = 2 * i + 2;
-            int largest = left;
+            largest = left;
+        }
 
-            if (right < size &&
-                arr[right].priority > arr[left].priority)
-            {
-                largest = right;
-            }
+        if (right < size &&
+            arr[right].priority > arr[largest].priority)
+        {
+            largest = right;
+        }
 
-            if (arr[i].priority < arr[largest].priority)
-            {
-                Item temp = arr[i];
-                arr[i] = arr[largest];
-                arr[largest] = temp;
+        if (largest != i)
+        {
+            Item temp = arr[i];
+            arr[i] = arr[largest];
+            arr[largest] = temp;
 
-                i = largest;
-            }
-            else
-                break;
+            heapifyDown(largest);
         }
     }
 
@@ -119,6 +121,11 @@ int main()
     pq.insert(20, 5);
     pq.insert(30, 1);
     pq.insert(50, 3);
+
+    cout << "Highest priority element: "
+         << pq.peek() << endl;
+
+    cout << "Removing elements: ";
 
     while (!pq.isEmpty())
     {
