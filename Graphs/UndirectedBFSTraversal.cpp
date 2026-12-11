@@ -1,44 +1,100 @@
+#include <iostream>
+using namespace std;
 
-void bfs(int start)
+class Node
 {
-    int* Q = new int[V];
-    int front = 0;
-    int rear = -1;
+public:
+    int data;
+    Node* next;
 
-    bool* vis = new bool[V];
-
-    for(int i = 0; i < V; i++)
+    Node(int val)
     {
-        vis[i] = false;
+        data = val;
+        next = NULL;
+    }
+};
+
+class Graph
+{
+    int V;
+    Node** l;
+
+public:
+
+    Graph(int v)
+    {
+        V = v;
+
+        l = new Node*[V];
+
+        for(int i = 0; i < V; i++)
+            l[i] = NULL;
     }
 
-    Q[++rear] = start;
-    vis[start] = true;
-
-    while(front <= rear)
+    void addEdge(int u, int v)
     {
-        int u = Q[front++];
+        Node* newNode = new Node(v);
+        newNode->next = l[u];
+        l[u] = newNode;
 
-        cout << u << " ";
+        newNode = new Node(u);
+        newNode->next = l[v];
+        l[v] = newNode;
+    }
 
-        Node* temp = l[u];
+    void bfs(int start)
+    {
+        int* Q = new int[V];
+        int front = 0;
+        int rear = -1;
 
-        while(temp != NULL)
+        bool* vis = new bool[V];
+
+        for(int i = 0; i < V; i++)
+            vis[i] = false;
+
+        Q[++rear] = start;
+        vis[start] = true;
+
+        while(front <= rear)
         {
-            int v = temp->data;
+            int u = Q[front++];
 
-            if(!vis[v])
+            cout << u << " ";
+
+            Node* temp = l[u];
+
+            while(temp != NULL)
             {
-                vis[v] = true;
-                Q[++rear] = v;
+                int v = temp->data;
+
+                if(!vis[v])
+                {
+                    vis[v] = true;
+                    Q[++rear] = v;
+                }
+
+                temp = temp->next;
             }
-
-            temp = temp->next;
         }
+
+        delete[] Q;
+        delete[] vis;
     }
+};
 
-    cout << endl;
+int main()
+{
+    Graph g(6);
 
-    delete[] Q;
-    delete[] vis;
+    g.addEdge(0, 1);
+    g.addEdge(0, 2);
+    g.addEdge(1, 3);
+    g.addEdge(1, 4);
+    g.addEdge(2, 5);
+
+    cout << "BFS: ";
+    g.bfs(0);
+
+    return 0;
 }
