@@ -1,3 +1,4 @@
+
 #include<iostream>
 using namespace std;
 
@@ -13,18 +14,18 @@ public:
     {
         size=s;
         front=0;
-        rear=-1;
+        rear=0;
         arr=new int[size];
     }
 
     bool isFull()
     {
-        return rear==size-1;
+        return rear==size;
     }
 
     bool isEmpty()
     {
-        return rear<front;
+        return front==rear;
     }
 
     void enqueue(int x)
@@ -35,8 +36,8 @@ public:
             return;
         }
 
-        rear++;
         arr[rear]=x;
+        rear++;
     }
 
     int dequeue()
@@ -51,7 +52,13 @@ public:
 
     void display()
     {
-        for(int i=front;i<=rear;i++)
+        if(isEmpty())
+        {
+            cout<<"Queue Empty"<<endl;
+            return;
+        }
+
+        for(int i=front;i<rear;i++)
         {
             cout<<arr[i]<<" ";
         }
@@ -62,7 +69,7 @@ public:
     int binarySearch(int key)
     {
         int low=front;
-        int high=rear;
+        int high=rear-1;
 
         while(low<=high)
         {
