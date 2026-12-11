@@ -16,100 +16,55 @@ public:
         vertices = 0;
 
         for (int i = 0; i < MAX; i++)
-        {
             for (int j = 0; j < MAX; j++)
-            {
                 adj[i][j] = 0;
-            }
-        }
     }
 
-    // 1. ADD VERTEX
+    // 1. Add Vertex
     void addVertex()
     {
-        if (vertices == MAX)
-            return;
-
-        for (int i = 0; i <= vertices; i++)
-        {
-            adj[vertices][i] = 0;
-            adj[i][vertices] = 0;
-        }
-
-        cout << "Vertex added: " << vertices << endl;
-
         vertices++;
     }
 
-    // 2. SEARCH VERTEX
+    // 2. Search Vertex
     bool searchVertex(int v)
     {
-        return (v >= 0 && v < vertices);
+        return v >= 0 && v < vertices;
     }
 
-    // 3. ADD EDGE
+    // 3. Add Edge
     void addEdge(int u, int v)
     {
         if (!searchVertex(u) || !searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
             return;
-        }
 
         adj[u][v] = 1;
         adj[v][u] = 1;
     }
 
-    // 4. UPDATE EDGE
+    // 4. Update Edge
     void updateEdge(int u, int v, int x, int y)
     {
-        if (!searchVertex(u) || !searchVertex(v) ||
-            !searchVertex(x) || !searchVertex(y))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        if (adj[u][v] == 0 || x == y || adj[x][y] == 1)
-        {
-            cout << "Invalid update\n";
-            return;
-        }
-
         deleteEdge(u, v);
         addEdge(x, y);
     }
 
-    // 5. DELETE EDGE
+    // 5. Delete Edge
     void deleteEdge(int u, int v)
     {
-        if (!searchVertex(u) || !searchVertex(v))
-            return;
-
         adj[u][v] = 0;
         adj[v][u] = 0;
     }
 
-    // 6. CHECK NEIGHBORS
+    // 6. Check Neighbors
     bool areNeighbors(int u, int v)
     {
-        if (!searchVertex(u) || !searchVertex(v))
-            return false;
-
         return adj[u][v] == 1;
     }
 
-    // 7. PRINT ALL NEIGHBORS
+    // 7. Print Neighbors
     void printNeighbors(int v)
     {
-        if (!searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        cout << "Neighbors of " << v << ": ";
-
         for (int i = 0; i < vertices; i++)
         {
             if (adj[v][i] == 1)
@@ -119,17 +74,9 @@ public:
         cout << endl;
     }
 
-    // 8. UPDATE VERTEX
+    // 8. Update Vertex
     void updateVertex(int oldV, int newV)
     {
-        if (!searchVertex(oldV) ||
-            !searchVertex(newV) || oldV == newV)
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        // Swap rows
         for (int i = 0; i < vertices; i++)
         {
             int temp = adj[oldV][i];
@@ -137,7 +84,6 @@ public:
             adj[newV][i] = temp;
         }
 
-        // Swap columns
         for (int i = 0; i < vertices; i++)
         {
             int temp = adj[i][oldV];
@@ -146,54 +92,27 @@ public:
         }
     }
 
-    // 9. DELETE VERTEX
+    // 9. Delete Vertex
     void deleteVertex(int v)
     {
-        if (!searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        // Shift rows upward
         for (int i = v; i < vertices - 1; i++)
-        {
             for (int j = 0; j < vertices; j++)
-            {
                 adj[i][j] = adj[i + 1][j];
-            }
-        }
 
-        // Shift columns left
         for (int j = v; j < vertices - 1; j++)
-        {
             for (int i = 0; i < vertices - 1; i++)
-            {
                 adj[i][j] = adj[i][j + 1];
-            }
-        }
 
         vertices--;
-
-        // Clear unused row and column
-        for (int i = 0; i < MAX; i++)
-        {
-            adj[vertices][i] = 0;
-            adj[i][vertices] = 0;
-        }
     }
 
-    // 10. PRINT GRAPH
+    // 10. Print Graph
     void printGraph()
     {
-        cout << "\nAdjacency Matrix:\n";
-
         for (int i = 0; i < vertices; i++)
         {
             for (int j = 0; j < vertices; j++)
-            {
                 cout << adj[i][j] << " ";
-            }
 
             cout << endl;
         }
@@ -213,20 +132,17 @@ int main()
     g.addEdge(0, 2);
     g.addEdge(1, 3);
 
+    cout << "Graph:\n";
     g.printGraph();
 
-    cout << "\nSearch vertex 2: "
-         << g.searchVertex(2);
-
-    cout << "\nAre 0 and 1 neighbors? "
-         << g.areNeighbors(0, 1);
-
+    cout << "\nNeighbors of 0: ";
     g.printNeighbors(0);
 
-    g.deleteEdge(0, 1);
+    cout << "\nAre 0 and 1 neighbors? ";
+    cout << g.areNeighbors(0, 1);
 
-    cout << "\nAfter deleting edge:\n";
-    g.printGraph();
+    cout << "\nSearch vertex 2: ";
+    cout << g.searchVertex(2);
 
     return 0;
 }
