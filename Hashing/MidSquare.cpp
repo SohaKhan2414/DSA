@@ -56,6 +56,45 @@ public:
         return -1;
     }
 
+    void remove(int key)
+    {
+        int index = search(key);
+
+        if (index == -1)
+        {
+            cout << "Key not found" << endl;
+            return;
+        }
+
+        table[index] = -1;
+
+        cout << "Deleted successfully" << endl;
+    }
+
+    void update(int oldKey, int newKey)
+    {
+        int index = search(oldKey);
+
+        if (index == -1)
+        {
+            cout << "Key not found" << endl;
+            return;
+        }
+
+        int newIndex = midSquare(newKey);
+
+        if (table[newIndex] != -1)
+        {
+            cout << "Collision occurred!" << endl;
+            return;
+        }
+
+        table[index] = -1;
+        table[newIndex] = newKey;
+
+        cout << "Updated successfully" << endl;
+    }
+
     void display()
     {
         for (int i = 0; i < SIZE; i++)
@@ -85,6 +124,15 @@ int main()
         cout << "Found at index " << result;
     else
         cout << "Not Found";
+
+    cout << "\n\nRemoving 44:\n";
+    ht.remove(44);
+
+    cout << "\nUpdating 25 to 55:\n";
+    ht.update(25, 55);
+
+    cout << "\nFinal Hash Table:\n";
+    ht.display();
 
     return 0;
 }
