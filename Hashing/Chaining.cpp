@@ -83,6 +83,28 @@ public:
 
         cout << key << " not found" << endl;
     }
+void update(int oldKey, int newKey)
+{
+    int index = hashFunc(oldKey);
+
+    Node* cur = table[index];
+
+    while (cur != nullptr)
+    {
+        if (cur->key == oldKey)
+        {
+            remove(oldKey);
+            insert(newKey);
+
+            cout << "Updated successfully" << endl;
+            return;
+        }
+
+        cur = cur->next;
+    }
+
+    cout << "Key not found" << endl;
+}
 
     void display()
     {
