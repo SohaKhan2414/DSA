@@ -7,12 +7,12 @@ const int MAX = 100;
 class Node
 {
 public:
-    int vertex;
+    int data;
     Node* next;
 
     Node(int v)
     {
-        vertex = v;
+        data = v;
         next = NULL;
     }
 };
@@ -32,59 +32,22 @@ public:
             head[i] = NULL;
     }
 
-    // 1. ADD VERTEX
+    // 1. Add Vertex
     void addVertex()
     {
-        if (vertices == MAX)
-        {
-            cout << "Graph is full\n";
-            return;
-        }
-
         head[vertices] = NULL;
-
-        cout << "Vertex added: " << vertices << endl;
-
         vertices++;
     }
 
-    // 2. SEARCH VERTEX
+    // 2. Search Vertex
     bool searchVertex(int v)
     {
-        return (v >= 0 && v < vertices);
+        return v >= 0 && v < vertices;
     }
 
-    // Helper: Find a node in adjacency list
-    Node* findNode(int u, int v)
-    {
-        Node* temp = head[u];
-
-        while (temp != NULL)
-        {
-            if (temp->vertex == v)
-                return temp;
-
-            temp = temp->next;
-        }
-
-        return NULL;
-    }
-
-    // 3. ADD EDGE
+    // 3. Add Edge
     void addEdge(int u, int v)
     {
-        if (!searchVertex(u) || !searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        if (u == v || findNode(u, v) != NULL)
-        {
-            cout << "Edge already exists or invalid\n";
-            return;
-        }
-
         Node* n1 = new Node(v);
         n1->next = head[u];
         head[u] = n1;
@@ -94,77 +57,15 @@ public:
         head[v] = n2;
     }
 
-    // 4. CHECK NEIGHBORS
-    bool areNeighbors(int u, int v)
-    {
-        if (!searchVertex(u) || !searchVertex(v))
-            return false;
-
-        return findNode(u, v) != NULL;
-    }
-
-    // 5. PRINT ALL NEIGHBORS
-    void printNeighbors(int v)
-    {
-        if (!searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        Node* temp = head[v];
-
-        cout << "Neighbors of " << v << ": ";
-
-        while (temp != NULL)
-        {
-            cout << temp->vertex << " ";
-            temp = temp->next;
-        }
-
-        cout << endl;
-    }
-
-    // 6. UPDATE EDGE
-    // Replace old edge (u,v) with (x,y)
-    void updateEdge(int u, int v, int x, int y)
-    {
-        if (!areNeighbors(u, v))
-        {
-            cout << "Old edge does not exist\n";
-            return;
-        }
-
-        if (!searchVertex(x) || !searchVertex(y) ||
-            x == y || areNeighbors(x, y))
-        {
-            cout << "Invalid new edge\n";
-            return;
-        }
-
-        deleteEdge(u, v);
-        addEdge(x, y);
-    }
-
-    // 7. DELETE EDGE
+    // 4. Delete Edge
     void deleteEdge(int u, int v)
-    {
-        if (!searchVertex(u) || !searchVertex(v))
-            return;
-
-        deleteNode(u, v);
-        deleteNode(v, u);
-    }
-
-    // Helper: Delete node from linked list
-    void deleteNode(int u, int v)
     {
         Node* temp = head[u];
         Node* prev = NULL;
 
         while (temp != NULL)
         {
-            if (temp->vertex == v)
+            if (temp->data == v)
             {
                 if (prev == NULL)
                     head[u] = temp->next;
@@ -172,7 +73,27 @@ public:
                     prev->next = temp->next;
 
                 delete temp;
-                return;
+                break;
+            }
+
+            prev = temp;
+            temp = temp->next;
+        }
+
+        temp = head[v];
+        prev = NULL;
+
+        while (temp != NULL)
+        {
+            if (temp->data == u)
+            {
+                if (prev == NULL)
+                    head[v] = temp->next;
+                else
+                    prev->next = temp->next;
+
+                delete temp;
+                break;
             }
 
             prev = temp;
@@ -180,60 +101,74 @@ public:
         }
     }
 
-    // 8. UPDATE VERTEX
-    // Change vertex number oldV to newV
-    void updateVertex(int oldV, int newV)
+    // 5. Update Edge
+    void updateEdge(int u, int v, int x, int y)
     {
-        if (!searchVertex(oldV) ||
-            !searchVertex(newV) || oldV == newV)
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
+        deleteEdge(u, v);
+        addEdge(x, y);
+    }
 
-        // Update all references to oldV
-        Node* temp = head[oldV];
+    // 6. Check Neighbors
+    bool areNeighbors(int u, int v)
+    {
+        Node* temp = head[u];
 
         while (temp != NULL)
         {
-            int neighbor = temp->vertex;
-
-            Node* n = findNode(neighbor, oldV);
-
-            if (n != NULL)
-                n->vertex = newV;
+            if (temp->data == v)
+                return true;
 
             temp = temp->next;
         }
 
-        // Move oldV's adjacency list
-        head[newV] = head[oldV];
-        head[oldV] = NULL;
+        return false;
     }
 
-    // 9. DELETE VERTEX
-    void deleteVertex(int v)
+    // 7. Print Neighbors
+    void printNeighbors(int v)
     {
-        if (!searchVertex(v))
-        {
-            cout << "Invalid vertex\n";
-            return;
-        }
-
-        // Delete all edges connected to v
         Node* temp = head[v];
 
         while (temp != NULL)
         {
-            int neighbor = temp->vertex;
-
-            deleteNode(neighbor, v);
-
+            cout << temp->data << " ";
             temp = temp->next;
         }
 
-        // Delete remaining list
-        temp = head[v];
+        cout << endl;
+    }
+
+    // 8. Update Vertex
+    void updateVertex(int oldV, int newV)
+    {
+        for (int i = 0; i < vertices; i++)
+        {
+            Node* temp = head[i];
+
+            while (temp != NULL)
+            {
+                if (temp->data == oldV)
+                    temp->data = newV;
+
+                temp = temp->next;
+            }
+        }
+
+        Node* temp = head[oldV];
+        head[oldV] = head[newV];
+        head[newV] = temp;
+    }
+
+    // 9. Delete Vertex
+    void deleteVertex(int v)
+    {
+        for (int i = 0; i < vertices; i++)
+        {
+            if (i != v)
+                deleteEdge(i, v);
+        }
+
+        Node* temp = head[v];
 
         while (temp != NULL)
         {
@@ -245,7 +180,7 @@ public:
         head[v] = NULL;
     }
 
-    // PRINT GRAPH
+    // 10. Print Graph
     void printGraph()
     {
         for (int i = 0; i < vertices; i++)
@@ -256,7 +191,7 @@ public:
 
             while (temp != NULL)
             {
-                cout << temp->vertex << " ";
+                cout << temp->data << " ";
                 temp = temp->next;
             }
 
@@ -278,22 +213,17 @@ int main()
     g.addEdge(0, 2);
     g.addEdge(1, 3);
 
-    cout << "\nGraph:\n";
+    cout << "Graph:\n";
     g.printGraph();
 
-    cout << "\nSearching vertex 2: ";
-    cout << g.searchVertex(2);
+    cout << "\nNeighbors of 0: ";
+    g.printNeighbors(0);
 
     cout << "\nAre 0 and 1 neighbors? ";
     cout << g.areNeighbors(0, 1);
 
-    cout << "\n";
-    g.printNeighbors(0);
-
-    g.deleteEdge(0, 1);
-
-    cout << "\nAfter deleting edge:\n";
-    g.printGraph();
+    cout << "\nSearch vertex 2: ";
+    cout << g.searchVertex(2);
 
     return 0;
 }
