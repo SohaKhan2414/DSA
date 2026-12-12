@@ -1,3 +1,17 @@
+/*
+Follow these steps:
+1. Traverse the expression from left to right.
+2. If you encounter an opening bracket, push it onto the stack.
+3. If you encounter a closing bracket:
+   - Check whether the stack is empty.
+   - If empty, the expression is not balanced.
+   - Otherwise, pop the top bracket.
+   - Check whether the popped bracket matches the current closing bracket.
+4. After traversing the entire expression:
+   - If the stack is empty, balanced.
+   - Otherwise, not balanced.
+    */
+
 #include<iostream>
 using namespace std;
 
