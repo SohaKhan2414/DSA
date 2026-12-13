@@ -1,3 +1,15 @@
+/*
+Function	Time Complexity
+getHeight()	O(1)
+getBalance()	O(1)
+updateHeight()	O(1)
+rightRotate()	O(1)
+leftRotate()	O(1)
+insert()	O(log n)
+findMin()	O(log n)
+deleteNode()	O(log n)
+inorder()	O(n)
+*/
 #include <iostream>
 using namespace std;
 
