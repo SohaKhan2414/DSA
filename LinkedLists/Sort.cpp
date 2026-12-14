@@ -1,52 +1,25 @@
-
-#include <iostream>
-using namespace std;
-
-class Node
+void insertionSort(Node* head)
 {
-public:
-    int data;
-    Node* next;
+    Node* curr = head->next;
 
-    Node(int value)
+    while(curr != NULL)
     {
-        data = value;
-        next = NULL;
-    }
-};
+        int temp = curr->data;
+        Node* prev = head;
 
-void insertionSort(Node*& head)
-{
-    Node* sorted = NULL;
-    Node* curr = head;
-
-    while (curr != NULL)
-    {
-        Node* nextNode = curr->next;
-
-        // Insert at beginning
-        if (sorted == NULL || sorted->data >= curr->data)
+        while(prev != curr)
         {
-            curr->next = sorted;
-            sorted = curr;
-        }
-        else
-        {
-            Node* temp = sorted;
-
-            // Find correct position
-            while (temp->next != NULL &&
-                   temp->next->data < curr->data)
+            if(prev->data > temp)
             {
-                temp = temp->next;
+                int x = prev->data;
+                prev->data = temp;
+                temp = x;
             }
 
-            curr->next = temp->next;
-            temp->next = curr;
+            prev = prev->next;
         }
 
-        curr = nextNode;
+        curr->data = temp;
+        curr = curr->next;
     }
-
-    head = sorted;
 }
